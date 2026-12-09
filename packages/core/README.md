@@ -26,7 +26,14 @@ const tiles = defineRasterTileBasemap({
   minZoom: 10,
   maxZoom: 20,
   attributions: [{ text: "Example Survey", url: "https://example.com/" }],
-  usage: { license: "Internal", termsUrl: "https://example.com/terms", commercialUse: CommercialUse.ALLOWED, conditions: null },
+  usage: {
+    license: "Internal",
+    licenseExpression: null,
+    termsUrl: "https://example.com/terms",
+    commercialUse: CommercialUse.ALLOWED,
+    offlineCopy: OfflineCopy.ALLOWED,
+    conditions: null,
+  },
 });
 
 // A WMS the user typed in: no terms to link, the credit as plain text, tiles asked for by their bounding box.

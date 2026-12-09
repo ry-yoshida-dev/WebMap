@@ -10,7 +10,8 @@ hide the toolbar and lay out its controls itself, and can show the basemap in gr
 the basemap itself: the tool built on it draws its own data on the [MapLibre GL JS](https://maplibre.org/) map it
 exposes, and that data stays on top when the user switches basemaps.
 
-Every basemap and terrain carries its attribution, which is shown on the map, and a summary of its terms. Only those
+Every basemap and terrain carries its attribution, which is shown on the map, and a summary of its terms, including
+its license as an SPDX expression and whether its tiles may be shipped with an application for offline use. Only those
 free for commercial use with attribution and without a key are included by default; restricted basemaps are in a
 separate, optional package. See [docs/basemaps.md](docs/basemaps.md) for each one's coverage, zoom range and terms.
 

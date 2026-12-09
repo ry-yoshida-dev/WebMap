@@ -11,6 +11,7 @@ export { defineRasterTileBasemap } from "./basemap/defineRasterTileBasemap.js";
 export { defineStyleBasemap } from "./basemap/defineStyleBasemap.js";
 export type { EmptyBasemap } from "./basemap/EmptyBasemap.js";
 export type { EmptyBasemapSpecification } from "./basemap/EmptyBasemapSpecification.js";
+export { OfflineCopy } from "./basemap/OfflineCopy.js";
 export type { RasterTileBasemap } from "./basemap/RasterTileBasemap.js";
 export type { RasterTileBasemapSpecification } from "./basemap/RasterTileBasemapSpecification.js";
 export type { StyleBasemap } from "./basemap/StyleBasemap.js";

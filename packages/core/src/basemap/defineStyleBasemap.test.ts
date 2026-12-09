@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { BasemapDefinitionError, BasemapKind, CommercialUse, defineStyleBasemap } from "../index.js";
+import { BasemapDefinitionError, BasemapKind, CommercialUse, defineStyleBasemap, OfflineCopy } from "../index.js";
 import type { StyleBasemapSpecification } from "../index.js";
 
 const specification: StyleBasemapSpecification = {
@@ -9,7 +9,14 @@ const specification: StyleBasemapSpecification = {
   title: "Example style",
   styleUrl: "https://tiles.example.com/style.json",
   attributions: [],
-  usage: { license: "ODbL 1.0", termsUrl: "https://example.com/terms", commercialUse: CommercialUse.ALLOWED, conditions: null },
+  usage: {
+    license: "ODbL 1.0",
+    licenseExpression: "ODbL-1.0",
+    termsUrl: "https://example.com/terms",
+    commercialUse: CommercialUse.ALLOWED,
+    offlineCopy: OfflineCopy.ALLOWED,
+    conditions: null,
+  },
 };
 
 describe("defineStyleBasemap", () => {

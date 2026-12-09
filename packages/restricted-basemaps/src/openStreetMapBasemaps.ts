@@ -1,4 +1,4 @@
-import { CommercialUse, defineRasterTileBasemap } from "@web-map/core";
+import { CommercialUse, defineRasterTileBasemap, OfflineCopy } from "@web-map/core";
 import type { RasterTileBasemap } from "@web-map/core";
 
 /**
@@ -14,8 +14,10 @@ export const openStreetMapBasemaps = {
     attributions: [{ text: "© OpenStreetMap contributors", url: "https://www.openstreetmap.org/copyright" }],
     usage: {
       license: "ODbL 1.0",
+      licenseExpression: "ODbL-1.0",
       termsUrl: "https://operations.osmfoundation.org/policies/tiles/",
       commercialUse: CommercialUse.CONDITIONAL,
+      offlineCopy: OfflineCopy.PROHIBITED,
       conditions:
         "Light use only under the OSMF tile usage policy: no bulk or offline downloads, no service guarantee, " +
         "and access may be blocked without notice. Prefer OpenFreeMap for the same data in products.",

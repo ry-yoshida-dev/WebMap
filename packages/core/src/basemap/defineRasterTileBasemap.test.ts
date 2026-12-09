@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { BasemapDefinitionError, BasemapKind, CommercialUse, defineRasterTileBasemap } from "../index.js";
-import type { RasterTileBasemapSpecification } from "../index.js";
+import { BasemapDefinitionError, BasemapKind, CommercialUse, defineRasterTileBasemap, OfflineCopy } from "../index.js";
+import type { BasemapUsage, RasterTileBasemapSpecification } from "../index.js";
 
 const specification: RasterTileBasemapSpecification = {
   id: "example",
@@ -11,7 +11,14 @@ const specification: RasterTileBasemapSpecification = {
   minZoom: 0,
   maxZoom: 18,
   attributions: [{ text: "Example", url: "https://example.com/" }],
-  usage: { license: "CC BY 4.0", termsUrl: "https://example.com/terms", commercialUse: CommercialUse.ALLOWED, conditions: null },
+  usage: {
+    license: "CC BY 4.0",
+    licenseExpression: "CC-BY-4.0",
+    termsUrl: "https://example.com/terms",
+    commercialUse: CommercialUse.ALLOWED,
+    offlineCopy: OfflineCopy.ALLOWED,
+    conditions: null,
+  },
 };
 
 describe("defineRasterTileBasemap", () => {
@@ -65,6 +72,40 @@ describe("defineRasterTileBasemap", () => {
     assert.throws(() => defineRasterTileBasemap({ ...specification, id: " " }), BasemapDefinitionError);
   });
 
+  it("accepts SPDX license expressions and no expression", () => {
+    for (const licenseExpression of [
+      "ODbL-1.0",
+      "LicenseRef-PDL-1.0",
+      "(MIT OR Apache-2.0) AND CC-BY-4.0",
+      "GPL-2.0+ WITH Classpath-exception-2.0",
+      null,
+    ]) {
+      assert.doesNotThrow(() => defineRasterTileBasemap({ ...specification, usage: { ...specification.usage, licenseExpression } }));
+    }
+  });
+
+  it("rejects blank or malformed license expressions", () => {
+    for (const licenseExpression of ["", " ", "CC BY 4.0, data ODbL", "CC BY 4.0", "GSI terms", "MIT AND", "()", "(MIT", "MIT)"]) {
+      assert.throws(
+        () => defineRasterTileBasemap({ ...specification, usage: { ...specification.usage, licenseExpression } }),
+        BasemapDefinitionError,
+        licenseExpression,
+      );
+    }
+  });
+
+  it("rejects a missing license expression", () => {
+    const usage = { ...specification.usage, licenseExpression: undefined } as unknown as BasemapUsage;
+    assert.throws(() => defineRasterTileBasemap({ ...specification, usage }), BasemapDefinitionError);
+  });
+
+  it("rejects a missing or unknown offline copy", () => {
+    for (const offlineCopy of [undefined, "sometimes"]) {
+      const usage = { ...specification.usage, offlineCopy } as unknown as BasemapUsage;
+      assert.throws(() => defineRasterTileBasemap({ ...specification, usage }), BasemapDefinitionError, String(offlineCopy));
+    }
+  });
+
   it("accepts an http template only when allowed", () => {
     const http = { ...specification, tileUrlTemplate: "http://tiles.example.com/{z}/{x}/{y}.png" };
     assert.throws(() => defineRasterTileBasemap(http), BasemapDefinitionError);
@@ -83,7 +124,14 @@ describe("defineRasterTileBasemap", () => {
 describe("credits and terms without a link", () => {
   const unknownTerms: RasterTileBasemapSpecification = {
     ...specification,
-    usage: { license: "Unknown", termsUrl: null, commercialUse: CommercialUse.UNKNOWN, conditions: null },
+    usage: {
+      license: "Unknown",
+      licenseExpression: null,
+      termsUrl: null,
+      commercialUse: CommercialUse.UNKNOWN,
+      offlineCopy: OfflineCopy.UNCONFIRMED,
+      conditions: null,
+    },
   };
 
   it("accepts plain text credits and unknown terms", () => {

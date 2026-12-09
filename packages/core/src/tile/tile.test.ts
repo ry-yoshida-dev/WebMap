@@ -9,6 +9,7 @@ import {
   gsiBasemaps,
   MERCATOR_LATITUDE_LIMIT,
   nasaGibsBasemaps,
+  OfflineCopy,
   tileCenter,
   tileContaining,
 } from "../index.js";
@@ -82,7 +83,14 @@ describe("formatTileUrl of a WMS template", () => {
     minZoom: 0,
     maxZoom: 18,
     attributions: [],
-    usage: { license: "Unknown", termsUrl: null, commercialUse: CommercialUse.UNKNOWN, conditions: null },
+    usage: {
+      license: "Unknown",
+      licenseExpression: null,
+      termsUrl: null,
+      commercialUse: CommercialUse.UNKNOWN,
+      offlineCopy: OfflineCopy.UNCONFIRMED,
+      conditions: null,
+    },
   });
 
   it("fills the bounding box of the tile in Web Mercator meters", () => {

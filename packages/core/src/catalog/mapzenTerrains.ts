@@ -1,4 +1,5 @@
 import { CommercialUse } from "../basemap/CommercialUse.js";
+import { OfflineCopy } from "../basemap/OfflineCopy.js";
 import { defineTerrain } from "../terrain/defineTerrain.js";
 import type { Terrain } from "../terrain/Terrain.js";
 import { TerrainEncoding } from "../terrain/TerrainEncoding.js";
@@ -20,8 +21,10 @@ export const mapzenTerrains = {
     ],
     usage: {
       license: "Open data of each source, credited as listed by Joerd",
+      licenseExpression: null,
       termsUrl: "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       commercialUse: CommercialUse.ALLOWED,
+      offlineCopy: OfflineCopy.UNCONFIRMED,
       conditions: null,
     },
   }),

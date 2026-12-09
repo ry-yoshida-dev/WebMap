@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { BasemapDefinitionError, CommercialUse, defineTerrain, openTerrains, TerrainEncoding } from "../index.js";
+import { BasemapDefinitionError, CommercialUse, defineTerrain, OfflineCopy, openTerrains, TerrainEncoding } from "../index.js";
 import type { TerrainSpecification } from "../index.js";
 
 const specification: TerrainSpecification = {
@@ -12,7 +12,14 @@ const specification: TerrainSpecification = {
   minZoom: 0,
   maxZoom: 14,
   attributions: [{ text: "Example", url: "https://example.com/" }],
-  usage: { license: "CC BY 4.0", termsUrl: "https://example.com/terms", commercialUse: CommercialUse.ALLOWED, conditions: null },
+  usage: {
+    license: "CC BY 4.0",
+    licenseExpression: "CC-BY-4.0",
+    termsUrl: "https://example.com/terms",
+    commercialUse: CommercialUse.ALLOWED,
+    offlineCopy: OfflineCopy.ALLOWED,
+    conditions: null,
+  },
 };
 
 describe("defineTerrain", () => {

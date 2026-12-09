@@ -1,10 +1,12 @@
-import { CommercialUse, defineRasterTileBasemap, defineStyleBasemap } from "@web-map/core";
+import { CommercialUse, defineRasterTileBasemap, defineStyleBasemap, OfflineCopy } from "@web-map/core";
 import type { BasemapUsage, RasterTileBasemap, StyleBasemap } from "@web-map/core";
 
 const usage: BasemapUsage = {
   license: "Test",
+  licenseExpression: null,
   termsUrl: "https://tiles.example/terms",
   commercialUse: CommercialUse.ALLOWED,
+  offlineCopy: OfflineCopy.ALLOWED,
   conditions: null,
 };
 

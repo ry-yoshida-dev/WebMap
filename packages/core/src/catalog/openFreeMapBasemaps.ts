@@ -2,6 +2,7 @@ import type { Attribution } from "../basemap/Attribution.js";
 import type { BasemapUsage } from "../basemap/BasemapUsage.js";
 import { CommercialUse } from "../basemap/CommercialUse.js";
 import { defineStyleBasemap } from "../basemap/defineStyleBasemap.js";
+import { OfflineCopy } from "../basemap/OfflineCopy.js";
 import type { StyleBasemap } from "../basemap/StyleBasemap.js";
 
 const attributions: readonly Attribution[] = [
@@ -11,9 +12,11 @@ const attributions: readonly Attribution[] = [
 ];
 const usage: BasemapUsage = {
   license: "ODbL 1.0 (OpenStreetMap data)",
+  licenseExpression: "ODbL-1.0",
   termsUrl: "https://openfreemap.org/tos/",
   commercialUse: CommercialUse.ALLOWED,
-  conditions: null,
+  offlineCopy: OfflineCopy.CONDITIONAL,
+  conditions: "The terms cap offline downloads; check the cap before shipping tiles.",
 };
 
 function defineOpenFreeMapBasemap(style: string, title: string): StyleBasemap {

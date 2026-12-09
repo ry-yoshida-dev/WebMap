@@ -1,5 +1,6 @@
 import { CommercialUse } from "../basemap/CommercialUse.js";
 import { defineRasterTileBasemap } from "../basemap/defineRasterTileBasemap.js";
+import { OfflineCopy } from "../basemap/OfflineCopy.js";
 import type { RasterTileBasemap } from "../basemap/RasterTileBasemap.js";
 
 /**
@@ -18,8 +19,10 @@ export const openTopoMapBasemaps = {
     ],
     usage: {
       license: "CC BY-SA 3.0",
+      licenseExpression: "CC-BY-SA-3.0",
       termsUrl: "https://opentopomap.org/about",
       commercialUse: CommercialUse.ALLOWED,
+      offlineCopy: OfflineCopy.PROHIBITED,
       conditions: "Best-effort service; do not overload it, for example with bulk downloads.",
     },
   }),

@@ -15,8 +15,9 @@ What a basemap is: how it is delivered, whom it credits and under which terms it
 | [StyleBasemap.ts](StyleBasemap.ts) | Basemap described by a MapLibre style document |
 | [EmptyBasemap.ts](EmptyBasemap.ts) | The choice of showing no basemap |
 | [Attribution.ts](Attribution.ts) | Credit linking to its source |
-| [BasemapUsage.ts](BasemapUsage.ts) | License, terms URL and conditions |
+| [BasemapUsage.ts](BasemapUsage.ts) | License, its SPDX expression, terms URL and conditions |
 | [CommercialUse.ts](CommercialUse.ts) | Whether commercial products may show the basemap |
+| [OfflineCopy.ts](OfflineCopy.ts) | Whether tiles may be downloaded and shipped with an application |
 | [defineRasterTileBasemap.ts](defineRasterTileBasemap.ts) | Validated raster tile basemap |
 | [RasterTileBasemapSpecification.ts](RasterTileBasemapSpecification.ts) | Input of `defineRasterTileBasemap` |
 | [defineEmptyBasemap.ts](defineEmptyBasemap.ts) | Validated empty basemap |

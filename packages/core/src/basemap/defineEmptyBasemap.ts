@@ -2,6 +2,7 @@ import { BasemapKind } from "./BasemapKind.js";
 import { CommercialUse } from "./CommercialUse.js";
 import type { EmptyBasemap } from "./EmptyBasemap.js";
 import type { EmptyBasemapSpecification } from "./EmptyBasemapSpecification.js";
+import { OfflineCopy } from "./OfflineCopy.js";
 import { requireBasemapIdentity } from "./requireBasemapIdentity.js";
 
 /**
@@ -18,7 +19,14 @@ export function defineEmptyBasemap(specification: EmptyBasemapSpecification): Em
     ...specification,
     kind: BasemapKind.NONE,
     attributions: [],
-    usage: { license: "None", termsUrl: null, commercialUse: CommercialUse.ALLOWED, conditions: null },
+    usage: {
+      license: "None",
+      licenseExpression: null,
+      termsUrl: null,
+      commercialUse: CommercialUse.ALLOWED,
+      offlineCopy: OfflineCopy.ALLOWED,
+      conditions: null,
+    },
   };
   requireBasemapIdentity(basemap);
   return basemap;

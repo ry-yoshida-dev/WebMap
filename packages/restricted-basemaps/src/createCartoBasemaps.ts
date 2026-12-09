@@ -1,4 +1,4 @@
-import { BasemapDefinitionError, CommercialUse, defineRasterTileBasemap } from "@web-map/core";
+import { BasemapDefinitionError, CommercialUse, defineRasterTileBasemap, OfflineCopy } from "@web-map/core";
 import type { Attribution, BasemapUsage, RasterTileBasemap } from "@web-map/core";
 
 const attributions: readonly Attribution[] = [
@@ -7,8 +7,10 @@ const attributions: readonly Attribution[] = [
 ];
 const usage: BasemapUsage = {
   license: "CARTO Basemap Terms; data ODbL 1.0",
+  licenseExpression: null,
   termsUrl: "https://carto.com/legal/basemap-terms/",
   commercialUse: CommercialUse.CONDITIONAL,
+  offlineCopy: OfflineCopy.PROHIBITED,
   conditions:
     "Requires a CARTO API key. A free key allows commercial use up to 1,000,000 tile requests a month; " +
     "beyond that a paid plan is needed. Proxying, server-side caching and bulk downloads are prohibited.",

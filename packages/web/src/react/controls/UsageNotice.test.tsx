@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 
 import { cleanup, render } from "@testing-library/react";
-import { CommercialUse } from "@web-map/core";
+import { CommercialUse, OfflineCopy } from "@web-map/core";
 import type { BasemapUsage } from "@web-map/core";
 
 import { defaultMapLabels } from "../map/defaultMapLabels.js";
@@ -14,8 +14,10 @@ afterEach(cleanup);
 
 const allowed: BasemapUsage = {
   license: "CC BY 4.0",
+  licenseExpression: "CC-BY-4.0",
   termsUrl: "https://tiles.example/terms",
   commercialUse: CommercialUse.ALLOWED,
+  offlineCopy: OfflineCopy.ALLOWED,
   conditions: null,
 };
 

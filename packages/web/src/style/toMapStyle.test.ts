@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { CommercialUse, defineRasterTileBasemap, gsiBasemaps, noBasemap, openFreeMapBasemaps } from "@web-map/core";
+import { CommercialUse, defineRasterTileBasemap, gsiBasemaps, noBasemap, OfflineCopy, openFreeMapBasemaps } from "@web-map/core";
 
 import { RASTER_BASEMAP_ID, toMapStyle } from "./toMapStyle.js";
 
@@ -33,7 +33,14 @@ describe("toMapStyle", () => {
       minZoom: 0,
       maxZoom: 18,
       attributions: [],
-      usage: { license: "Unknown", termsUrl: null, commercialUse: CommercialUse.UNKNOWN, conditions: null },
+      usage: {
+        license: "Unknown",
+        licenseExpression: null,
+        termsUrl: null,
+        commercialUse: CommercialUse.UNKNOWN,
+        offlineCopy: OfflineCopy.UNCONFIRMED,
+        conditions: null,
+      },
     });
     const style = toMapStyle(wms);
     assert.ok(typeof style !== "string");
